@@ -1,5 +1,5 @@
 #%%
-!pip install matplotlib scikit-learn
+# !pip install matplotlib scikit-learn
 #%%
 import numpy as np
 import pandas as pd
