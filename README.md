@@ -12,7 +12,24 @@
 
 ## LLM 集成
 MLFlow 提供异常数据，让 LLM 模型分析并生成异常报告。
-1. 模拟从 ELK 中获取日志信息
-2. 模拟从 Prometheus 中获取指标数据
-3. 从 MLFlow 中获取异常数据
-4. 调用 LLM 模型，生成异常报告
+
+### 架构设计
+```
+ELK (模拟日志) ──┐
+                  ├──→ LLM (Ollama/ministral-3) ──→ Anomaly Report
+Prometheus (指标) ─┤
+                  │
+MLflow (异常数据) ─┘
+```
+
+### 核心流程
+1. 模拟从 ELK 中获取日志信息 — MockELK 生成 K8s 服务运行日志
+2. 模拟从 Prometheus 中获取指标数据 — MockPrometheus 提供 CPU 时序指标
+3. 从 MLFlow 中获取异常数据 — MiniMLflow 输出模型检测到的异常点
+4. 调用 LLM 模型，生成异常报告 — OllamaLLM 将多源数据汇总后让 LLM 分析
+
+### 技术要点
+- **多源数据融合**: AIOps 的核心价值在于将分散的监控数据（指标、日志、事件）关联起来
+- **LLM 作为分析引擎**: LLM 擅长从非结构化文本中提取信息、识别模式、生成可读报告
+- **OpenAI 兼容接口**: Ollama 提供 `/v1/chat/completions` 兼容端点，可直接使用 OpenAI SDK
+- **Prompt Engineering**: 通过结构化 Prompt 引导 LLM 按运维场景输出分析结论
