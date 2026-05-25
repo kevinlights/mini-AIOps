@@ -56,7 +56,7 @@ class OllamaLLM:
         self.model = model
         self.client = OpenAI(base_url=base_url, api_key="ollama")
 
-    def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.3) -> str:
+    def chat(self, system_prompt: str, user_prompt: str, temperature: float = 0.3) -> str | None:
         """Send a chat completion request and return the assistant's reply
 
         【知识点】Chat Completion API 的核心参数

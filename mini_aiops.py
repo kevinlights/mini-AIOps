@@ -220,7 +220,7 @@ class MiniMLflow:
 class MiniAIOpsPipeline:
     """Full AIOps pipeline: detect anomalies with ML, analyze with LLM"""
 
-    def __init__(self, prometheus, elk, mlflow, llm):
+    def __init__(self, prometheus: MockPrometheus, elk: MockELK, mlflow: MiniMLflow, llm: OllamaLLM):
         self.prometheus = prometheus
         self.elk = elk
         self.mlflow = mlflow
